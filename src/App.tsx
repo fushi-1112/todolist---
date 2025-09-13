@@ -1,0 +1,110 @@
+import { useState } from 'react'
+import reactLogo from './assets/react.svg'
+import viteLogo from '/vite.svg'
+import './App.css'
+import ButtonAdd from './src/ButtonAdd'
+import TxtHeader from './src/TxtHeader'
+function App() {  
+  type Member = { 
+    nameTH: string;    // ชื่อภาษาไทย 
+    nameEN: string;    // ชื่อภาษาอังกฤษ 
+    heightCm: number;  // ส่วนสูง (เซนติเมตร) 
+    age: number;       // อายุ (ปี) 
+    imageUrl?: string;
+    groub?: string;
+}; 
+
+const BUS_MEMBERS: Member[] = [ 
+
+{ nameTH: "อลัน พศวีร์ ศรีอรุโณทัย", nameEN: "Alan", heightCm: 185, age: 23,
+  imageUrl: "https://i.mydramalist.com/Bd72xR_5c.jpg" ,groub:"BUS" }, 
+
+{ nameTH: "มาร์ค กฤษณ์ กัญจนาทิพย์", nameEN: "Marckris", heightCm: 172, age: 22 ,
+  imageUrl:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxAQEBUQDxAPEBAQEhAPEBAQDw8QDxAVFRIWFhUVFRUYHSggGBolGxUVITEhJSkrLi4uFx8zODMtNygtLisBCgoKDg0OGhAQGy0lICUtLS0tLS0tLS0tLS0tLS0tKy0rLS0tLS0tLS0tLS0tLS0rLS0tLS0tLSstLS0tLS0tLf/AABEIAKgBLAMBIgACEQEDEQH/xAAbAAABBQEBAAAAAAAAAAAAAAAEAQIDBQYAB//EADoQAAIBAgUBBgUDAwQABwAAAAECAAMRBAUSITFBBhMiUWFxMoGRscEjQqEUUnIzYtHwBxUWJLLC4f/EABoBAAIDAQEAAAAAAAAAAAAAAAIDAQQFAAb/xAAxEQACAgEDAwMBBQkBAAAAAAAAAQIRAxIhMQQyQRMiUYEFYXGRoTNCUnKxwdHh8CP/2gAMAwEAAhEDEQA/APK66E29hG0hbaTa7gewjDTuYTIpJF1lGCBOozQmuqrawlTlCXpki916ec2PZ6lhqWHxNWvRGJqHuKNOk50jTUYksptcN4ORxb1i9LbL2HoOoyQUoRtOvK8ul+q+hi666muJosjxR2BvL/POxD4aoH095QYCzgXNM/2P9g3B9CbTM4uotCpYH2joppWU4TUciZtqDXF5LhqpJmVwXaBT4SZpMtxaHqIUXZs+rGa9rLcxBIMTWFriRYOobwyCyQSZZEkmWcImcYxpIZG0JCWRNIzH1GsLyqzPMkogHULtyL8f7vtt12hC3sHGMeoFBJ4AufaYbGdqaiG9DTZu82qeIGxYjSOhsCPWCYftBVxIZWO2k6nuQtj5KL367zrQmWReD0SnXUi97Dfnbg2jwQdxPMaeZKLJdri2og2t1sL7yxy7OadN7BahJJawqsSPUg32+/pIckdHJfJuzG2mebtKmtS7ClTVdVTWCXLHZUVRv63lthMa1WzLSZaZ/dU8DH2XmTY6LQURG2jzEnDURkRLR5nWkDImR7Sj7ygtNB2l5+cobSll7jUw9gy0QiSWjSIoaRkRpElIjSJwLIyI0rJSI0iSCyIrGkSUiNInAsiKwXEjf5fkw0iC4kb/AC/JnC58FSiWA9pLhF1MBtz1IA+scV2AHNhG4TDVC4QKdTcA7X+scYD2Nlk2Ws91plSQtySSF5t0B85ru1uUrS/p3pFWRMPhu9TUyGppbYAjgtci/S8pey+Pw+DoJelVrV3fVVUaAHJH6dNWubKF3uRyx9JY189ViqPRL0/CzM4BamU3QKt7EXP8CcXMXXZ4Ylijxv4/i5/0GVsTVdUVXYq6BkBxbKmCOJxTdyLsQa7habrpttpsNjKvtb2Bxa0mxlJdf6lao+HA/VpUzUYoV6NZbXUcdLyozHO8SzajRpoqOdBoU6VOxNQsNhv8d23OxuZWZ/iq+Ip66tSuxU2Iq1S4N/TURzORSlF1wU9PE+Ut8BmdSn1JHlKXCYYs201eXZKzgEjaEDj1uXtDcP2hJ2PBl/kuK1yup9ngF2G8TLQ1CppPEYr8mhH1IyWrg29OTCDYSpqW8JEIbIQwbF1wgJ2233IA+pg+dZkaCXVGdjsLcC5tuZiMXjHcmpWd2KgkBN6Y24HQn1/iddFbJNRJ88zure3f0wpB1BEOoA9Ab7+5tMbmeZsTcuTcAXBYlb9Tfm3W3S8TMc0QbWJvuVU2t667bzP6VcF1SqgH7y2tPYmwt/MBysrSdhGHxZqsFe3h1dOdtyfodvWXuIfuKfgK945AJ6Uxsb+pFxb1PS22awtFtXeDe1reRNwReSYuq72uTsT/AD1+tzCUqQlp2FjH0qQ1AGo/wC+ys3t5evtzC8vrPUGqpUpUhe6qzin1+p69JnirAWFwLc239ZEFZjYXNt+P5gPcNbGxq1yviVkqi3IW5t+fpNT2WzsMAq0ajeZpgFR/uINrCYHBVNBXWCVa1yu2k6jvb5S8yDO3pVSoZh4tIbSr6he3wm3p+6THYbCW56jTqhuPmCCCPcGOgOWYupUH6lPSf2sAQrefhO6n0ufeHRxaQhi2nRZwxGP7S8/OUdpe9pPiHvKW0pZe41sC9iGWiaZJaJFDaIysS0ktGkTgaGERpEkIjSJwLIyI0iSERhkgsjIgeK5+X5MNMDxXxfL8mShU+DSdj+z4dRVcXJAIv0Fo3tBlSviEpqLE828pqMpxS08MOL6F+0zGGzMPjyxOyIQPe80qioqJ5GUpOTZe0Mgo4dNQUarcmZHNnBqELxwbcS17U5+zAUkNr/ER5SgpLeJytcIKC8inDXWAUsOWfSJeswCwOgSt2A2ErxsdRdZLlihhfgczY1DTpUxa083w2csG8PEucfmjOluNoadF7BmhCP3m4yrECoPSdjcACbgSt7JN+mJpiI0vJ6o2D4CmVFodI0Elki5GI7eV6jKFBKU7sBb4m08sduL7WmGxj1KSijTDMdy7bAXPQnnYdPrPQu3eHJTXwqrpUbbm4PHU7Tz7EUGZHqcEjSGJ444k0Zud1PcrRgzUJFQqVXxVNOxJ2svzP2hWEo978QugNlQDa/kB/wBtvEyvCm3djrZmBtckta9vLjbyE3OByQU1U22F1X3tqP2kKOwrVuZzK8merythyAOF9IVV7LA/5XOwE3GW4VUXePqUxq8vOJk6LMYJmAPZa4OxPnxAjkHdPqUFSOvnPT20jgf8yqx9MPcADcSt6rss+iqPMMzwTDcX3JVTvyGv+YtCqhdVI3K33G5F/XqJtaeVd4jI23jJFvIkfgfzMr2tyk4esroOW1A9N+kfGerYrTx6dz0vInDUEIAG1jYaQSPSWEpeyVfXhgbWszD8/mXUtrgsR3SOinidOPEgajH9oj4h7yoEt+0HxiVMpZO418PYhLRLR8aYsYMtEMcREnEMYY0x5jTOAYwxhjzGmSCxhgWL+L5fkw0wPFc/L8mShOTgtcR3qUgCSAQPtA8nwRaoWvYDmanFotSiq+arv8hM69dsKSGXng+cuSTjJN8Hk7vYhzigquNPWLRXaV74lqj6jx0EtqIGmLk97DSqhlQErtLfJ8q7xL9CJLhaaCnvbcXJll2exaDw3HMOEdO47AlOdMymPydqL7Dwk7ek6sp0zd5vhVdSQJmWwJchQILauhmfA4TpeQ3sxmQUBSbW2m2wuJDiZbD5ANPFiJbZZQZNjDNDDrS0yL5Y68jQyScHIqu0OFWpRYtwgZwPUAzy+tX5U8DYDpfm09fxNPUjL/cpX6i08kalZyGG4Jvfi99x/EbHgzesVNMi7MKWxRZh8TA/TgfLb6T1z+lApjYbEN87W+xMxfZHLQ1QOBsOf++83mIxFKmmqqwVR5239IDK6AjSPlBqmFPMBxnbXBpsNR9bSprdtaTbK38WiJot42XVUNxJKVBRuTKRM8DLfr6SlzDPKoNqY3PXoJVeNst60karGVaVMltai31kedYejjcAatMqz0fEwBBItzcfKYrB4F67a61Un5kL7T0bsjgaYpPQsP1ldARbqkfhSi6srZ3KUbor+y9DRhlHmWP82/EtxKTs/mGsvQIA7kKV2sbcNfz33+cuRLUZKStFn03Ck/hf0HzmOxjROc7GSGkY/Pj45WSxzw+OV0o5O418S9iOiGLEgBjTEMWIZxDGmNMcTGEzgWNMYY4mMJkgMa0ExPPyhRg2I5+X5hITl4LnJ8Wdqb8iw/iHZ5lhrqAo3HX0keZ5WylaiDcBSfXaajJKeqkWYciakFcXFni8jqSaPM8XgjSaxiGuQLSz7SMDX0jpAMNhjUqBF6kX9BK04LVSLMZtqyWjiqmm1zaOwuIak4YH3mpxORhaXHAmVrptJlFo6M6do3+X1+9QeolhgsuAN7Sj7G3NMXmypiBSuz0EUpxUnyKtMAWid2JJEhBHCPEYI8TgJCNMLnOVUsRWqPhaodwSKtIqVN+rIT8W95ummNpVBgRVHdCpVqYhghYkAAKGU7f5yHJxoTlxLJBrz4DP/D8nTUpkWNNrG/O8u87wlOoLOOnJttBMopgYg1ACor0UdlIsQykj6y+xOAp1ls41A7EXIvDbMxKuTzDNa2ApXBOtgLkIC2n3txM1/U4d/EosrNpUsBYnyv0no+c5BTRSKWHoAdfCZmkyBr7ooF+FWKmixAl7M5Z350i4HMh7TZW9FiiDe1xfj0+U3/ZrKRSsbW2/iEdocDTYhjY3H0MRluFMfi93tPGcry1g5NaotTULWZS2knqo6TfdlcIMOVKFzuDdyZJh8Lhi5AsHU2KnYgy3poBYKesVLK21Q2OJJOyqOE0ZhXIFtOpf8lbS6fQEj6SwkuZoP6l266UB9fCB+DIZexKk/wAWEpaox/BDolQ7GdeNqcGGGjIZ2fHK+HZyfHALylPuNbEvajohM4mNJgBnExhMcouQPMiWOJp0UA4vJo5RbdFUTGmXLVcL3J2XX7HVKx6ien0kLcHQwcxhhdI0772tIq2m+3EIFwd0DmDYjn5fkws2guJIuPb8mShOWDo9apYMPTXb9q/YQ2lggqECJlfwJ/iv2EsrTV1Ujw7inIxGI7Mq1QuRe8Jyvs4lN9QUTUsonAQW/I+MdiqzaiNFvSeb4/DN3hUDkz0/MRfaUS5eC97QJ7otYMPqSod2awmhAPSaNYFhKYUWhqxJvOKikkPiGLEMkAQSQSIGSicCxrSvx+AStYPsNSm42ZSOoPtt9JYNImk1YElaAqVI0ynOlHemCTdmVjcE/OW4rEcQJqhNgQpG19rHbjeEVzteQZ2SLjLchxuJRfjN/eY/OM6LNoo8k8jke0I7R1WN7cSjyahqrAMed/YRUluOg6ia/HdssPQC0qQYmygtpY297DaUeM7T1HYlQG/t8jHZzjsFTUqXDvYgBADb58TMJj6Qa6JUfzstv+ZGRKqCxXd0XOPaq4GJayvYKwX04N+snyvNXLDfrK7E9p6Og0mpsrsAFXk+XHNvWOy0WIby3/iIivkfJ77G8xr6mDeag/yYPGUmui3/ALRHS+uDoKkkLeJU+ExREq/CZw5GMzk/qQC8Mzk/qQG8pT5NbH2oW8S868QwQhV5nV2uYi8xtbmcHi7hhEYZJGNJQ2SGicZ0ZVv0ki5Okc0DxXPy/JhLMbQHFMb/AC/JklbLLY9xyv4E/wAV+wljeV+VD9NP8V+wlgRNNng63ImiiIZ0AegHMIFQ5heYneBUDvIlwaPQr3BtGFLBaMKWJNeY+I0WNbiSLGAyYQcGECcRJCNIWkrSJpKAIjHVG8EaY+mmpWHUeIf9+kl8FbqI3GzPYwhrqesy+aZNUqsAjvT/ANym3/RNPi6fihdCiGW/URVWyvdGPbJKtKmSTRZrHxPTc7G3kd+D9ZWV61UkjvVS+xFJLfydx8iJusxpMU029pk3y4huPrIn9w3G4vuRNlWU0tJcglzyzG7E+plpRwZBA/uNouXYfSBcy4wZGq2xKofkTv8AaIgrluOkwgC23ltFnTpfGoURtf4THRlf4TBYaMRnB/UgV4Xm5/UMDlKXJr4+1C3iEzokgIcnMbX5jqfMStzODxrcgNWNNWKWXzEcGX0kku/kiNS07vJIwFpGQJwuSkvJ17wHFPv8vzDhbzgmKQX+X5MkVlT07Ht+U/6af4r9hLAiBZQv6af4L9hLBxNBs8MkCtOnNEnBldmJ3geHO8KzE7wTDSJ8Gn0HIdRhSQShC1iTWyD4j8RY1+JIoiEIEFEJWcdIRpE0laRNJQBG0lwHx28wR+fxIjDMvpgeM9TpX57EyXwV88koOyjzrC7kjmVOGxdVDxqH0M0+ZC8oCQrRTKaexFXzdbb7HyOxlJjMaC15YZxRUre0zCU/FaBNtDsaRc4PENz0HA85eZRe4JNyb3PvM/RSwEv8vqWIPlaI1bosVsWk6VCVhhMQtJyWw2LqP3Tm5NFtv078Wudh5e0vMRh2Q78dGHBl+MlJWiIZU3pezI4zEfCZIJHivhM5liPJhM2P6hgkKzX/AFDBBKcuTXh2oWJOiQQmSUB4hHYgbmdhR4hHV/iM4PFyzP5nSKkWJFzHYlClIkE3tDMZSFQjf4TeMxlMOlr7RifBnTwU8jj8bb/mVtXGnuwADfbedjqxGixtfmF18KDTAvb1keIwhfTpI8MJNFXJizU1dukMwRJbkwnEnf5fkyHD0yrbkR+Jbf5fkwJclrB7cVP5PdMnf9NP8V+wlhUaZ/KcTZF/xX7CWq17y+0eNUtzm5nRCYk4YVeYHeD4aTZhzIcPxInwav2fyGUTC0gdGFrEmtkJI2pxHCNq8ThRAp3hSwNeYWsk6XAjRq0mb4QT9vrCqVIaGqMPCiki/BtBctqMUWqxJaqiuFIsKYaxCgdDbmBr91FPL1CjaW7CEwgUXexPl0//AGD5ziT3ZNPlVuPK43EnrAnneDYlfCR6GHdmZkySm7YCMetekKqcOL26qeoPsZQ4mtuR5QDI8aKbVaBceGpUIB2IU+K/qN/SF1Bc36NurDdW9jAZaWKSSbWzFrV1ZLSgcANLKptcQJ6e8VJ2Ngiem38SywDwLDU9t4ThCL2Hv7DqZXkWEGZzhxXwj0jvpHeIeqVAbqR6+EfWXvZbEmthKbMdSso+I3Pqp9QbypwrqQwLKL7m56f8QjsOqrTq0lqq4p1mC2G3iAex32+K0Dps+iTT4s7qumk4KRc4jLjzT3H9v7h7ecq8X8Jmj1kSjz/JzU/WpM6VV+JVJ01B6rxeaXqRkrjuVsXUSg0po88zT/UMFllmuCcfq2uhJViP2MOQ3l6SvtKtp7o9JikpQTQlp06ITODY+k2+0dU5jKXMe8hh4/JRYuoUcj+7iDrUawp73JH3lpiKaO2r+2MWhT1d5fiNtUY0sE3N1La/nx5BK4JdUvYW3jSTTqhQbgiH4nDB7MpsfOTYLIKjHvCCfImdHfgnLB45W9t+b8fBQl71GuTtwINrY9fa8vnys0nYv+6VFfDAMbNzvJb8FZ4p6VO+Wz1rB4iyj/FftLrLq9xMpTq2A/xX7TQZK9wJovg8sv2hfidEBnExZbKrHcmQ0OJJjDuYyjxBma3QBVGFJBKJhSGJNbISiNq8RwklHDNVOlBcjk8KvuZxWlJR3YDTG+0tqWXubXFr+fT1MPy/KxTO+knbgb/U/PoIXj6wS19hb6wJT+Cln6tvaBXY+lbDvSB1N3bEbc2BH2tPNv8A1NWp4hyvjpgBO7Y+G6qBdfI3BM9HxONCUqlS91VGPvZbgX+gnjmHotUqWUFmYnbz84fTRUm2+DOyP8zYYDtgpH/uE7u9rMl2X1uOR/Mr857VFrrh0J/3sPsP+ZWjD0KTXxdajTC7ikKitUY+oHAklXtFgqeyI7lhZAtJvEb+ZELI4KXtREYya3MZWps1Rq1a4uQmvdSvJBuP+8S4wuNrUgWpVhUQAAU6h6DyYDwngA22/gmYjA1a9GppQNr1bbDTv4SPXYTM4XSVUG6Hwq1iQQQxRhbj4rH5Q3pVIPp8mR3Ta3NJi82dd2oCommwdNIIO5Oschtvne4gwzqjfehWHhBAsT7k7+0r8PTq+LS6PvoqK4YBhe1iRv8AMcHiSVcHXA1oFZdIvdrMgvw3zHI59ImSgaMM2d1aT+i/wWR7Q07fp4eobi632489+NxG1s1rFAKaU6LVfHcnUVQWKjYblj4t+gHnAsHl1csC4RaabsQ25FtlFupIA+p6Rv8A5c7kvWqklvFpRbAHSSAPTa3yiXHGtxzn1L2pL6HUqo7wGo71zf4CdgeLaRtaegdhnD0GZVVF70qFUAWsq2/M83pUgliu2z353K1F0n+DPSv/AA8pacGx6NXrHp+1tP8A9ZX6qlGxUZyfLtmxGJZbAG4sOQDObGD9yKfbYwJMSCPUXBHkRGKSWlOcnGWzDUU1uVOZ01w9fvkB/p65CV0NiEfow9D9/eV+b9k0qEvhyEJ3FO3hJ8h5TV1sKlRGRwCjDSw84DhcPUpU+7qXIQ6UqH96/tPow4PtK2TJlxy9SH1RawypUnTPL69EobHzI68jkeh9JDNn2xwYQrigAUrnRXXp3g/d6Ej+R6zJYuhpsVN0b4T+D6zZhJTipLhljp+r1vRPaS/UZQ5j6/BkVE7ySo2xnMvx4ZRL8D+5gzMypY8GHmrTsV9d5JXWmUF+I7UYrwao3GS2QVlwB0A8XE3FV2FJUore9rzz/wDqVQD+JcZf2r0Cw3MPBJRuwPtLG8kYKLuvAb2ow2ikC+zHpPMq+osbE8n7zXZtnf8AUMS7cbAdBKM0l6b33/mdkmm7RXx9NN4lFv588G6Ymw9l+00XZ9vCIk6X/B51d5plM5jOnRRaKfFnczqXE6dAma/QE9EwunOnRSNTK6Vljhsrdqi66irTbhVB7xj1Go7AeomhoUVpJpQBQOm59yepM6dAyeDzyySyNuREtcahqIBI2HW3UymzTHLUuVYFeFINwfWdOlabo5pXFNbMAWmGpFGW6MDdSA2x9DzPLcFkNWo9VQarKKlRV3cKRq2tfpadOjITaSKk475I32q1+pr8i7HYdAGq0wz7Gx4+cgzEUnqbICE2U6Rx5L5CdOlfqpPajT6KK00/hFtQTw/LbpPL89wncYuqo4YtUX01pq/+Sn6zp0np29Q3ItibAG9RgAbOuuwB2um38qIfVZkYsh3KvYAbb2NrHY/Edp06WZdxZ6Zf+f1AsNjqrO6stqf9QaijSFHjBBIAHosPpAnYC/p83G/1nTomUm5MtwxLHBRRUVksG8xUYc+dK/3Inp3ZHSmBpC48Wupa4/fUZvzEnSr9oSaxbGdjjchufvXpKamEValTZqlM3swHlb91vrpAlXR7WYzutf8ARLcbNZ3a3uAu06dKfT5NUaaH6FuylzXtlmLL+mUpAkD9Ondtz5tf7QrslmVWpWfvnd27lgxYk7qw6dNvvOnSznp4mFiVZS57U1tWWueQtZD7bgfmY3JT357m9i3w34uOIk6XOkVYYlLqJNZm18iVcOUax5FwQdmUjkEf9vIMSfCfadOjJKmb3SZHk6fVLnczyfC29tzJKtS9Ee4nTo1mLjftf8v9wvEIO6v6SLLaQ7u/W06dF+DU0R9dbfulbS+JtgdzzC+g44/MSdCkUel4v/uT/9k=",groub:"BUS"}, 
+
+{ nameTH: "ขุนพล ปองพล ปัญญามิตร", nameEN: "Khunpol", heightCm: 179, age: 22 ,
+  imageUrl:"data:image/jpeg;base64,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",groub:"BUS"}, 
+
+{ nameTH: "ฮาร์ท ชุติวัฒน์ จันเคน", nameEN: "Heart", heightCm: 174, age: 22 
+  ,imageUrl: "https://static.wikia.nocookie.net/thai_entertainment/images/9/9a/BUS_Heart_Boss_in_The_Building_promotional_image_%281%29.png/revision/latest?cb=20250704114713",groub:"BUS"}, 
+
+{ nameTH: "จินวุค คิม", nameEN: "Jinwook", heightCm: 178, age: 21 ,
+  imageUrl: "https://static.wikia.nocookie.net/thai_entertainment/images/9/9a/BUS_Heart_Boss_in_The_Building_promotional_image_%281%29.png/revision/latest?cb=20250704114713",groub:"BUS"}, 
+
+{ nameTH: "ไทย ชญานนท์ ภาคฐิน", nameEN: "Thai", heightCm: 178, age: 20 
+  ,imageUrl: "https://static.wikia.nocookie.net/thai_entertainment/images/e/ee/BUS_Thai_Boss_in_The_Building_promotional_image_%281%29.png/revision/latest?cb=20250704114732",groub:"BUS"
+}, 
+
+{ nameTH: "เน็กซ์ ณัฐกิตติ์ แช่มดารา", nameEN: "Nex", heightCm: 180, age: 20 
+  ,imageUrl: "https://static.wikia.nocookie.net/thai_entertainment/images/8/87/BUS_Nex_Boss_in_The_Building_promotional_image_%281%29.png/revision/latest?cb=20250704114734",groub:"BUS"
+}, 
+
+{ nameTH: "ภู ธัชชัย ลิ้มปัญญากุล", nameEN: "Phu", heightCm: 180, age: 20 
+  ,imageUrl: "https://static.wikia.nocookie.net/thai_entertainment/images/0/09/BUS_Phutatchai_Boss_in_The_Building_promotional_image_%281%29.png/revision/latest?cb=20250704114734",groub:"BUS"
+}, 
+
+{ nameTH: "คอปเปอร์ เดชาวัต พรเดชาพิพัฒ", nameEN: "Copper", heightCm: 173, age: 19 
+  ,imageUrl: " ",groub:"BUS"
+}, 
+
+{ nameTH: "เอเอ อชิรกรณ์ สุวิทยะเสถียร", nameEN: "AA", heightCm: 178, age: 19 
+  ,imageUrl: " ",groub:"BUS"
+}, 
+
+{ nameTH: "จั๋ง ธีร์ บุญเสริมสุวงศ์", nameEN: "Jungt", heightCm: 173, age: 19 
+  ,imageUrl: " ",groub:"BUS"
+}, 
+
+{ nameTH: "ภีม วสุพล พรพนานุรักษ์", nameEN: "Peem", heightCm: 187, age: 19 
+  ,imageUrl: " ",groub:"BUS"
+}]; 
+
+  const [name, setName] = useState('CSMJU')
+  const [message, setmessage] = useState('สอบเสร็จแล้ว สบายใจจัง')
+  const status = false; // true = เขียว, false = แดง 
+  const [count, setCount] = useState(0)
+  const [fontSize, setFontSize] = useState(32) // ขนาดเริ่มต้น 32px
+
+  return (
+    <>
+      <ul>
+        {BUS_MEMBERS.map((member) => (
+          <li key={member.nameEN}>
+            {member.nameTH} ({member.nameEN})
+            <img src={member.imageUrl} />
+          </li>
+        ))}
+      </ul>
+      <div>
+        <TxtHeader title="Computer Science" txsize="100" status={false} />
+        <TxtHeader title="Maejo UniverSity" txsize="80" status={true} />
+        <h2>{message}</h2>
+        <a href="https://vite.dev" target="_blank">
+          <img src={viteLogo} className="logo" alt="Vite logo" />
+        </a>
+        <a href="https://react.dev" target="_blank">
+          <img src={reactLogo} className="logo react" alt="React logo" />
+        </a>
+      </div>
+      <h1>Vite + React</h1>
+      <div className="card">
+        <ButtonAdd />
+        <button onClick={() => {
+          setCount((count) => count - 1);
+          setFontSize((size) => (size > 8 ? size - 1 : 8)); // ลดขนาด 4px ต่ำสุด 8px
+        }} style={{ marginLeft: '8px' }}>
+          ลดขนาดฟ้อนต์
+        </button>
+        <p>
+          Edit <code>src/App.tsx</code> and save to test HMR
+        </p>
+      </div>
+      <p className="read-the-docs">
+        Click on the Vite and React logos to learn more
+      </p>
+    </>
+  )
+}
+
+export default App
+i.mydramalist.com 
